@@ -1,8 +1,7 @@
-# 46750 - Assignment 2 (Questions 1 and 2): energy community with a capacity-limitation contract
+# 46750 - Assignment 2 (Questions 1, 2, and 3): energy community with a capacity-limitation contract
 
 Code for Assignment 2 of *46750 - Optimization in Modern Power Systems* (DTU). It builds on the starter package
-(`data/`, `src/data_loader.py`, `src/scenario_generation.py` are the provided files, unchanged). Question 3 is not
-part of this folder yet. Run every command from this folder (`assignment2/`).
+(`data/`, `src/data_loader.py`, and `src/scenario_generation.py`). Run every command from this folder (`assignment2/`).
 
 ## 1. Setup
 
@@ -32,7 +31,11 @@ src/community_model.py   Q1: models R, I, C as ONE parametrized class (solve(com
 src/dp_model.py          Q2: dynamic-pricing MILP DP^x as ONE parametrized model (solve_dp(com, bb, ir, ...))
 run_q1.py, plot_q1.py    Q1 experiments and figures
 run_q2.py, plot_q2.py    Q2 experiments and figures
-data/, src/data_loader.py, src/scenario_generation.py     provided starter files (unchanged)
+src/sdp_model.py         Q3: scenario-based stochastic pricing MILP with KKT/SOS1 member responses
+q3_*.py                  Q3 scenario generation, deterministic baseline, stochastic experiments, and OOS evaluation
+report_q3.md             Q3 formulations, study design, results, and solver caveats
+results/Q3/              Q3 scenario draws, in-sample/OOS metrics, comparison tables, and figure
+data/, src/data_loader.py, src/scenario_generation.py     shared model inputs and data/scenario utilities
 ```
 
 ## 4. Modelling choices (state them in the report)
@@ -72,3 +75,29 @@ from the reference, curtailable PV with marginal cost, battery with cyclic end-o
   this may explain the small exceedance gap of R against the file (66.3 vs 66.5 kWh).
 * **IR benchmark** is the better of R and I per member. Sweep: only the discount beta^DSO is varied (cap energy factor
   1.3, penalty 10). Cap and penalty sweeps exist only for Q1 (`run_q1.py`).
+
+## 6. Question 3: stochastic pricing
+
+`report_q3.md` documents the scenario-based pricing models, deterministic expected-parameter baseline, nested sample-size
+study (N=3, 5, 10), CVaR and joint chance-constraint variants, and the 100-scenario out-of-sample evaluation. Scenario
+draws use seed 42 in sample and seed 2026 out of sample; the saved draws and reported CSVs are in `results/Q3/`.
+
+Run the Q3 experiments from this repository folder:
+
+```bash
+python q3_save_scenarios.py
+python q3_deterministic_expected_baseline.py
+python q3_expected_constraints_experiment.py 3 soft
+python q3_expected_constraints_experiment.py 5 soft
+python q3_expected_constraints_experiment.py 10 soft
+python q3_constrained_variant_experiment.py cvar 0.5
+python q3_constrained_variant_experiment.py chance 0
+python q3_constrained_variant_experiment.py chance 0.2
+python summarize_q3_comparison.py
+python plot_q3_results.py
+```
+
+The stochastic models enforce expected budget balance and penalize expected IR slack. The hard expected-IR N=5 run did
+not find an incumbent before its time limit; this is not proof of infeasibility. The main constrained stochastic runs
+also stopped with large MIP gaps. Report their values as feasible time-limited incumbents, not certified optima. The
+solver-focus diagnostics and their out-of-sample evaluation are retained in `results/Q3/` and discussed in the report.

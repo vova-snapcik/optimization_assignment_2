@@ -1,0 +1,2 @@
+n_scenarios,seed,variant,parameter,status,expected_cost_DKK_per_day,cvar_cost_DKK_per_day,total_expected_ir_slack_DKK_per_day,in_sample_cap_violating_paths,mean_in_sample_cap_exceedance_kWh,mip_gap,solve_time_seconds
+5,42,chance,0.2,SUBOPT(9),412.07186214923723,,108.76772798548359,1,0.88425724663303,0.9965641989619354,300.66299962997437
