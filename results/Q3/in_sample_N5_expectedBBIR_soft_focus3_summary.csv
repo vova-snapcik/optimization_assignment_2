@@ -1,0 +1,2 @@
+n_scenarios,seed,ir_mode,status,expected_cost_DKK_per_day,total_expected_ir_slack_DKK_per_day,mip_gap,solve_time_seconds
+5,42,soft,SUBOPT(9),476.17870389606503,88.17689246811267,0.9957686737222633,300.2048816680908

@@ -1,0 +1,2 @@
+n_scenarios,seed,members_violating_expected_ir,total_expected_ir_slack_DKK_per_day,mean_scenario_ir_violating_members,paths_with_any_ir_violation
+100,2026,9,116.78209638661633,8.87,100
