@@ -16,7 +16,7 @@ project_dir = Path.cwd()
 print("Current folder:", project_dir)
 
 # Check that the necessary folders and files exist
-required_items = ["data", "src", "results", "main.py"]
+required_items = ["data", "src", "results", "Assignment2_Q1.py"]
 
 for item in required_items:
     path = project_dir / item
@@ -51,6 +51,7 @@ print(com.summary())
 
 
 from pathlib import Path
+from IPython.display import display
 
 # Main results folder (create only if it does not exist)
 results_folder = Path("results")
