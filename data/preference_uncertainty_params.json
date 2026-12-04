@@ -32,6 +32,7 @@
   },
   "scenarios": {
     "in_sample_sizes_to_study": [
+      3,
       5,
       10
     ],

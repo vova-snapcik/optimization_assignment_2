@@ -25,7 +25,7 @@ For a like-for-like price-properties reference, an additional one-scenario Q3 ba
 
 ## 3. Evaluation protocol and saved scenarios
 
-The base sample-size study uses N=3, 5, and 10 with seed 42; the samples are nested because the same pseudorandom stream is used. Each of the main N=5 policy comparisons uses the same five training scenarios. Out-of-sample results use 100 joint scenarios with seed 2026 for every policy. The exact generated scenario inputs are saved in `scenarios_in_sample_N5_seed42.csv`, `scenarios_in_sample_N10_seed42.csv`, and `scenarios_out_of_sample_N100_seed2026.csv`.
+The base sample-size study uses N=3, 5, and 10 with seed 42; the samples are nested because the same pseudorandom stream is used. Each of the main N=5 policy comparisons uses the same five training scenarios. Out-of-sample results use 100 joint scenarios with seed 2026 for every policy. The exact generated scenario inputs are saved in `scenarios_in_sample_N3_seed42.csv`, `scenarios_in_sample_N5_seed42.csv`, `scenarios_in_sample_N10_seed42.csv`, and `scenarios_out_of_sample_N100_seed2026.csv`.
 
 Costs are reported as connection-point cost plus member private cost; payments are transfers and are not added to community welfare. The out-of-sample evaluator also measures cap exceedance, budget deficit, and member IR violations against the deterministic Q2 R/I benchmark. It solves each member's response independently at the posted prices, so its response selection can differ from the KKT model when members are indifferent.
 
