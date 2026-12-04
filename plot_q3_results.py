@@ -77,18 +77,27 @@ colors = {
     "Chance + expected BB/IR": "#2c6e60",
 }
 markers = {"OPTIMAL": "o", "SUBOPT(9)": "X"}
+point_labels = {
+    "Deterministic expected baseline": "Baseline",
+    "Expected BB+IR N=3": "N=3",
+    "Expected BB+IR N=5": "N=5",
+    "Expected BB+IR N=10": "N=10",
+    "CVaR λ=0.5 + expected BB/IR": "CVaR 0.5",
+    "Chance ε=0 + expected BB/IR": "Chance 0",
+    "Chance ε=0.2 + expected BB/IR": "Chance 0.2",
+}
 label_offsets = {
-    "Deterministic expected baseline": (8, -16),
-    "Expected BB+IR N=3": (-150, 8),
-    "Expected BB+IR N=5": (6, -15),
-    "Expected BB+IR N=10": (-130, -24),
-    "CVaR λ=0.5 + expected BB/IR": (12, 14),
-    "Chance ε=0 + expected BB/IR": (8, 10),
-    "Chance ε=0.2 + expected BB/IR": (18, 0),
+    "Deterministic expected baseline": (12, -16),
+    "Expected BB+IR N=3": (12, 12),
+    "Expected BB+IR N=5": (12, -18),
+    "Expected BB+IR N=10": (14, 32),
+    "CVaR λ=0.5 + expected BB/IR": (14, -22),
+    "Chance ε=0 + expected BB/IR": (12, 10),
+    "Chance ε=0.2 + expected BB/IR": (12, -14),
 }
 
 fig, (ax_tradeoff, ax_tail) = plt.subplots(
-    1, 2, figsize=(14, 6), gridspec_kw={"width_ratios": [1.2, 1]}
+    1, 2, figsize=(13, 6.5), gridspec_kw={"width_ratios": [1.2, 1]}
 )
 for row in summaries:
     ax_tradeoff.scatter(
@@ -99,15 +108,22 @@ for row in summaries:
         s=90,
         edgecolor="black",
         linewidth=0.5,
-        label=row["family"],
     )
+    label = point_labels[row["model"]]
+    offset = label_offsets[row["model"]]
     ax_tradeoff.annotate(
-        row["model"],
+        label,
         (row["mean_cap_exceedance_kWh"], row["mean_cost_DKK_per_day"]),
-        xytext=label_offsets.get(row["model"], (5, 5)),
+        xytext=offset,
         textcoords="offset points",
-        fontsize=8,
+        ha="left",
+        va="top" if offset[1] < 0 else "bottom",
+        fontsize=7.5,
+        bbox={"boxstyle": "round,pad=0.2", "fc": "white", "ec": "#dddddd", "lw": 0.35, "alpha": 1.0},
+        zorder=5,
     )
+ax_tradeoff.set_xlim(18, 56)
+ax_tradeoff.set_ylim(560, 890)
 ax_tradeoff.set_xlabel("Mean out-of-sample cap exceedance (kWh/day)")
 ax_tradeoff.set_ylabel("Mean out-of-sample community cost (DKK/day)")
 ax_tradeoff.set_title("Cost and cap-exceedance trade-off")
@@ -126,11 +142,8 @@ ax_tail.set_xlabel("Out-of-sample CVaR 90% (DKK/day)")
 ax_tail.set_title("Tail cost across the same test paths")
 ax_tail.grid(axis="x", alpha=0.25)
 
-handles, labels = ax_tradeoff.get_legend_handles_labels()
-unique = dict(zip(labels, handles))
-fig.legend(unique.values(), unique.keys(), loc="lower center", ncol=4, frameon=False)
-fig.suptitle("Question 3: 100 out-of-sample scenarios, seed 2026", y=0.98)
-fig.tight_layout(rect=(0, 0.08, 1, 0.94))
+fig.suptitle("Question 3: out-of-sample cost and risk (100 scenarios)", y=0.98)
+fig.tight_layout(rect=(0, 0.02, 1, 0.93))
 figure_path = RESULTS_DIR / "fig_q3_oos_cost_risk.png"
 fig.savefig(figure_path, dpi=180, bbox_inches="tight")
 print("Wrote:", summary_path)

@@ -18,6 +18,7 @@ community = com.raw["params"]
 rules = sg.load_json("preference_uncertainty_params.json")
 
 scenario_sets = [
+    ("in_sample_N3_seed42", 3, 42),
     ("in_sample_N5_seed42", 5, 42),
     ("in_sample_N10_seed42", 10, 42),
     ("out_of_sample_N100_seed2026", 100, 2026),
